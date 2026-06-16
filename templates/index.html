@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BigQuery Release Notes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-animation"></div>
+    
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="logo-area">
+                    <img src="https://www.gstatic.com/images/branding/product/2x/bigquery_48dp.png" alt="BigQuery Logo" class="bq-logo">
+                    <h1>BigQuery Release Notes</h1>
+                </div>
+                <button id="refresh-btn" class="btn-refresh">
+                    <i class="fas fa-sync-alt icon-sync"></i> Refresh
+                </button>
+            </div>
+            <p class="subtitle">Stay up to date with the latest features, improvements, and bug fixes.</p>
+        </header>
+
+        <main>
+            <div id="loader" class="loader-container hidden">
+                <div class="spinner"></div>
+                <p>Fetching latest notes...</p>
+            </div>
+            
+            <div id="error-message" class="error-container hidden">
+                <i class="fas fa-exclamation-circle"></i>
+                <p id="error-text">Failed to load release notes.</p>
+            </div>
+
+            <div id="notes-container" class="notes-grid">
+                <!-- Notes will be injected here dynamically -->
+            </div>
+        </main>
+        
+        <footer>
+            <p>Built with <i class="fas fa-heart"></i> & Flask</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
